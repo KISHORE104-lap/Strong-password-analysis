@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>KAHE – Karpagam Academy of Higher Education</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700;800&family=Outfit:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0d1b2a; --navy2:#16263a;
+  --green:#1a6b3c; --green2:#2d9e5f; --green-pale:#e8f5ee;
+  --gold:#c8922a; --gold2:#e8a93a; --gold-pale:#fdf6e8;
+  --white:#ffffff; --bg:#f4f6f4; --bg2:#eef2ee;
+  --text:#1a2a1a; --muted:#546054; --faint:#9aaa9a;
+  --border:#d8e4d8; --border2:#c5d5c5;
+  --shadow:0 2px 16px rgba(13,27,42,0.08);
+  --shadow-lg:0 12px 48px rgba(13,27,42,0.14);
+  --font:'Outfit',sans-serif; --serif:'Cormorant Garamond',serif; --mono:'DM Mono',monospace;
+  --r:14px;
+}
+html{scroll-behavior:smooth;}
+body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;}
+
+/* ═══════════════════════════════════════════
+   TOPBAR
+═══════════════════════════════════════════ */
+.topbar{background:var(--navy);padding:7px 2rem;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:rgba(255,255,255,0.65);}
+.topbar a{color:rgba(255,255,255,0.65);text-decoration:none;}
+.topbar a:hover{color:#fff;}
+.topbar-right{display:flex;gap:16px;}
+
+/* ═══════════════════════════════════════════
+   NAVBAR
+═══════════════════════════════════════════ */
+.navbar{
+  background:var(--white);border-bottom:1px solid var(--border2);
+  padding:0 2rem;display:flex;align-items:center;justify-content:space-between;
+  height:74px;position:sticky;top:0;z-index:100;
+  box-shadow:var(--shadow);
+}
+.nav-logo{display:flex;align-items:center;gap:12px;cursor:pointer;}
+.nav-logo-icon{
+  width:48px;height:48px;
+  background:linear-gradient(135deg,var(--green),var(--green2));
+  border-radius:12px;display:flex;align-items:center;justify-content:center;
+  font-size:22px;color:#fff;flex-shrink:0;
+  box-shadow:0 3px 10px rgba(26,107,60,0.3);
+}
+.nav-logo-text .name{font-family:var(--serif);font-size:18px;font-weight:700;color:var(--green);letter-spacing:-0.01em;line-height:1.2;}
+.nav-logo-text .sub{font-size:10px;color:var(--muted);font-weight:400;letter-spacing:0.03em;}
+.nav-links{display:flex;gap:4px;align-items:center;}
+.nav-link{
+  padding:8px 14px;border-radius:8px;font-size:13px;font-weight:500;
+  color:var(--muted);cursor:pointer;border:none;background:none;
+  transition:all 0.2s;text-decoration:none;font-family:var(--font);
+}
+.nav-link:hover,.nav-link.active{color:var(--green);background:var(--green-pale);}
+.nav-cta{
+  padding:9px 20px;border-radius:9px;background:var(--green);color:#fff;
+  font-size:13px;font-weight:600;cursor:pointer;border:none;font-family:var(--font);
+  transition:background 0.2s,transform 0.1s;
+}
+.nav-cta:hover{background:var(--green2);}
+.nav-cta:active{transform:scale(0.98);}
+
+/* ═══════════════════════════════════════════
+   PAGES (SPA routing)
+═══════════════════════════════════════════ */
+.page{display:none;}
+.page.active{display:block;animation:fadeIn 0.35s ease both;}
+
+/* ═══════════════════════════════════════════
+   HOME PAGE
+═══════════════════════════════════════════ */
+/* ═══════════════════════════════════════════
+   HOME PAGE
+═══════════════════════════════════════════ */
+.hero{
+  background:
+    linear-gradient(rgba(13,27,42,0.58), rgba(13,27,42,0.58)),
+    url('Banner.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  padding:5rem 2rem 4rem;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 80% 60% at 50% 120%,rgba(26,107,60,0.2),transparent 70%);
+}
+.hero::after{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+}
+.hero-badge{
+  display:inline-block;background:rgba(200,146,42,0.15);border:1px solid rgba(200,146,42,0.35);
+  border-radius:99px;padding:6px 18px;font-size:11px;font-weight:600;
+  letter-spacing:0.12em;color:var(--gold2);text-transform:uppercase;margin-bottom:1.5rem;
+  position:relative;z-index:1;
+}
+.hero h1{
+  font-family:var(--serif);font-size:clamp(36px,5vw,62px);font-weight:800;
+  color:#fff;line-height:1.1;margin-bottom:1rem;position:relative;z-index:1;
+}
+.hero h1 em{color:var(--gold2);font-style:normal;}
+.hero-sub{
+  font-size:16px;color:rgba(255,255,255,0.65);max-width:580px;margin:0 auto 2.5rem;
+  line-height:1.75;position:relative;z-index:1;
+}
+.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;position:relative;z-index:1;}
+.hero-btn{
+  padding:13px 28px;border-radius:10px;font-family:var(--font);font-size:14px;font-weight:600;
+  cursor:pointer;border:none;transition:all 0.2s;
+}
+.hero-btn.primary{background:var(--gold);color:var(--navy);}
+.hero-btn.primary:hover{background:var(--gold2);}
+.hero-btn.ghost{background:rgba(255,255,255,0.1);color:#fff;border:1.5px solid rgba(219, 11, 11, 0.25);}
+.hero-btn.ghost:hover{background:rgba(255,255,255,0.18);}
+
+/* Stats strip */
+.stats-strip{
+  background:var(--green);padding:1.75rem 2rem;
+  display:flex;justify-content:center;gap:0;flex-wrap:wrap;
+}
+.stat-item{
+  text-align:center;padding:0 2.5rem;position:relative;
+  border-right:1px solid rgba(255,255,255,0.2);
+}
+.stat-item:last-child{border-right:none;}
+.stat-num{font-family:var(--serif);font-size:32px;font-weight:800;color:#fff;line-height:1;}
+.stat-lbl{font-size:12px;color:rgba(255,255,255,0.7);margin-top:4px;font-weight:400;}
+
+/* About section */
+.section{padding:4rem 2rem;max-width:1100px;margin:0 auto;}
+.section-tag{font-size:11px;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:var(--green);margin-bottom:10px;}
+.section-title{font-family:var(--serif);font-size:clamp(28px,4vw,40px);font-weight:700;color:var(--text);line-height:1.2;margin-bottom:1rem;}
+.section-desc{font-size:15px;color:var(--muted);line-height:1.8;max-width:700px;}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start;}
+.three-col{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;}
+
+/* Cards */
+.card{background:var(--white);border:1px solid var(--border2);border-radius:var(--r);padding:1.75rem;box-shadow:var(--shadow);}
+.card-icon{font-size:28px;margin-bottom:14px;}
+.card-title{font-family:var(--serif);font-size:18px;font-weight:700;color:var(--text);margin-bottom:8px;}
+.card-desc{font-size:13px;color:var(--muted);line-height:1.7;}
+
+/* Merits list */
+.merits-list{list-style:none;display:flex;flex-direction:column;gap:10px;margin-top:1.5rem;}
+.merits-list li{
+  display:flex;align-items:flex-start;gap:10px;
+  font-size:14px;color:var(--muted);line-height:1.6;
+  padding:10px 14px;background:var(--bg);border-radius:9px;border-left:3px solid var(--green);
+}
+.merits-list li::before{content:'✦';color:var(--green);font-size:10px;margin-top:3px;flex-shrink:0;}
+
+/* Recognitions */
+.recog-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:1.5rem;}
+.recog-item{
+  background:var(--white);border:1px solid var(--border2);border-radius:10px;
+  padding:12px 14px;font-size:13px;color:var(--text);
+  display:flex;align-items:center;gap:10px;
+}
+.recog-item::before{content:'🏅';font-size:16px;flex-shrink:0;}
+
+/* Dept tabs */
+.dept-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:1.5rem;}
+.dept-tab{
+  padding:7px 16px;border-radius:99px;font-size:12px;font-weight:600;
+  border:1.5px solid var(--border2);background:var(--white);color:var(--muted);
+  cursor:pointer;transition:all 0.2s;font-family:var(--font);
+}
+.dept-tab:hover,.dept-tab.active{background:var(--green);border-color:var(--green);color:#fff;}
+.dept-list{display:none;flex-wrap:wrap;gap:8px;}
+.dept-list.active{display:flex;animation:fadeIn 0.3s ease both;}
+.dept-tag{
+  padding:6px 14px;background:var(--green-pale);border:1px solid rgba(26,107,60,0.2);
+  border-radius:99px;font-size:12px;color:var(--green);font-weight:500;
+}
+
+/* ═══════════════════════════════════════════
+   ACADEMICS PAGE
+═══════════════════════════════════════════ */
+.page-hero{
+  background:linear-gradient(120deg,var(--navy) 0%,#0f2d1a 100%);
+  padding:3.5rem 2rem;text-align:center;position:relative;overflow:hidden;
+}
+.page-hero::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);}
+.page-hero h1{font-family:var(--serif);font-size:clamp(28px,4vw,48px);font-weight:800;color:#fff;margin-bottom:10px;}
+.page-hero p{font-size:14px;color:rgba(255,255,255,0.6);max-width:600px;margin:0 auto;}
+.breadcrumb{font-size:12px;color:rgba(255,255,255,0.45);margin-bottom:12px;}
+.breadcrumb span{color:var(--gold2);}
+
+.accreditation-banner{
+  background:var(--gold-pale);border:1px solid rgba(200,146,42,0.25);
+  border-radius:var(--r);padding:1.25rem 1.5rem;margin-bottom:2rem;
+  display:flex;align-items:center;gap:12px;
+}
+.accred-icon{font-size:28px;}
+.accred-text{font-size:13px;color:var(--muted);line-height:1.7;}
+.accred-text strong{color:var(--text);}
+
+.recognition-list{display:flex;flex-direction:column;gap:8px;margin-bottom:2rem;}
+.recog-row{
+  display:flex;align-items:flex-start;gap:10px;
+  padding:9px 14px;background:var(--white);border:1px solid var(--border);
+  border-radius:9px;font-size:13px;color:var(--muted);line-height:1.6;
+}
+.recog-row::before{content:'✓';color:var(--green);font-weight:700;flex-shrink:0;margin-top:1px;}
+
+.dept-section{margin-bottom:2rem;}
+.dept-section-title{
+  font-family:var(--serif);font-size:20px;font-weight:700;color:var(--text);
+  margin-bottom:1rem;padding-bottom:8px;border-bottom:2px solid var(--border2);
+}
+.dept-grid{display:flex;flex-wrap:wrap;gap:8px;}
+.dept-pill{
+  padding:7px 15px;background:var(--white);border:1px solid var(--border2);
+  border-radius:99px;font-size:12px;color:var(--text);font-weight:500;
+  transition:all 0.2s;cursor:default;
+}
+.dept-pill:hover{background:var(--green-pale);border-color:rgba(26,107,60,0.3);color:var(--green);}
+
+/* ═══════════════════════════════════════════
+   ADMISSIONS PAGE
+═══════════════════════════════════════════ */
+.admission-grid{display:grid;grid-template-columns:1fr 340px;gap:2rem;align-items:start;}
+.info-card{background:var(--white);border:1px solid var(--border2);border-radius:var(--r);padding:1.5rem;box-shadow:var(--shadow);margin-bottom:1.25rem;}
+.info-card-title{font-family:var(--serif);font-size:17px;font-weight:700;color:var(--text);margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+.contact-item{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px;color:var(--muted);}
+.contact-item:last-child{border-bottom:none;}
+.contact-icon{font-size:15px;flex-shrink:0;margin-top:1px;}
+.prog-category{margin-bottom:1.5rem;}
+.prog-cat-title{font-size:13px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;}
+.prog-list{display:flex;flex-direction:column;gap:6px;}
+.prog-item{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:10px 14px;background:var(--bg);border-radius:9px;
+  border:1px solid var(--border);font-size:13px;color:var(--text);
+}
+.prog-item span.badge{
+  padding:3px 10px;border-radius:99px;font-size:10px;font-weight:600;
+  background:var(--green-pale);color:var(--green);
+}
+.steps{display:flex;flex-direction:column;gap:0;}
+.step{display:flex;gap:14px;padding-bottom:20px;position:relative;}
+.step::before{content:'';position:absolute;left:15px;top:32px;bottom:0;width:1px;background:var(--border2);}
+.step:last-child::before{display:none;}
+.step-num{width:32px;height:32px;border-radius:50%;background:var(--green);color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.step-content{padding-top:5px;}
+.step-title{font-size:14px;font-weight:600;color:var(--text);margin-bottom:3px;}
+.step-desc{font-size:12px;color:var(--muted);line-height:1.6;}
+
+/* ═══════════════════════════════════════════
+   PORTAL PAGE (Login / Signup)
+═══════════════════════════════════════════ */
+.portal-wrap{
+  min-height:calc(100vh - 130px);display:flex;align-items:center;
+  justify-content:center;padding:2rem 1rem;
+  background:linear-gradient(160deg,var(--bg) 0%,var(--bg2) 100%);
+}
+.portal-card{
+  background:var(--white);border:1px solid var(--border2);border-radius:24px;
+  box-shadow:var(--shadow-lg);width:100%;max-width:980px;
+  display:grid;grid-template-columns:420px 1fr;overflow:hidden;
+}
+.portal-left{
+  background:linear-gradient(155deg,var(--navy) 0%,#0f2d1a 100%);
+  padding:3rem 2.5rem;display:flex;flex-direction:column;justify-content:space-between;
+  position:relative;overflow:hidden;
+}
+.portal-left::before{content:'';position:absolute;width:320px;height:320px;border-radius:50%;background:rgba(255,255,255,0.03);top:-80px;right:-80px;}
+.portal-left::after{content:'';position:absolute;width:200px;height:200px;border-radius:50%;background:rgba(26,107,60,0.1);bottom:-60px;left:-60px;}
+.pl-badge{display:inline-block;background:rgba(200,146,42,0.15);border:1px solid rgba(200,146,42,0.3);border-radius:99px;padding:5px 14px;font-size:11px;font-weight:600;letter-spacing:0.1em;color:var(--gold2);text-transform:uppercase;margin-bottom:1.25rem;}
+.pl-title{font-family:var(--serif);font-size:28px;font-weight:800;color:#fff;line-height:1.2;margin-bottom:1rem;}
+.pl-desc{font-size:13px;color:rgba(255,255,255,0.6);line-height:1.75;margin-bottom:2rem;}
+.pl-stats{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:2rem;position:relative;z-index:1;}
+.pl-stat{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:10px;padding:12px 14px;}
+.pl-stat-num{font-family:var(--serif);font-size:22px;font-weight:700;color:#fff;line-height:1;}
+.pl-stat-label{font-size:11px;color:rgba(255,255,255,0.55);margin-top:3px;}
+.pl-merits{position:relative;z-index:1;}
+.pl-merit{display:flex;align-items:flex-start;gap:8px;font-size:12px;color:rgba(255,255,255,0.6);line-height:1.5;margin-bottom:8px;}
+.pl-merit::before{content:'✦';color:var(--gold2);font-size:9px;margin-top:3px;flex-shrink:0;}
+.pl-quote{font-size:12px;color:rgba(255,255,255,0.4);font-style:italic;border-left:2px solid rgba(255,255,255,0.15);padding-left:12px;line-height:1.6;position:relative;z-index:1;}
+
+/* Right panel */
+.portal-right{padding:2.25rem 2rem;}
+.tab-row{display:flex;background:var(--bg);border-radius:12px;padding:4px;gap:4px;margin-bottom:1.75rem;}
+.ptab{flex:1;padding:10px;border-radius:9px;font-family:var(--font);font-size:13px;font-weight:600;border:none;cursor:pointer;transition:all 0.2s;background:transparent;color:var(--muted);}
+.ptab.active{background:var(--white);color:var(--green);box-shadow:0 1px 4px rgba(0,0,0,0.08);}
+.role-row{display:flex;gap:8px;margin-bottom:1.5rem;}
+.role-btn{
+  flex:1;padding:9px 6px;border-radius:10px;border:1.5px solid var(--border2);
+  background:var(--bg);font-family:var(--font);font-size:12px;font-weight:500;
+  color:var(--muted);cursor:pointer;transition:all 0.2s;
+  display:flex;flex-direction:column;align-items:center;gap:4px;
+}
+.role-btn span.ri{font-size:17px;}
+.role-btn.active{border-color:var(--green);background:var(--green-pale);color:var(--green);}
+.role-btn:hover:not(.active){border-color:var(--border2);background:var(--white);color:var(--text);}
+.form-panel{display:none;}
+.form-panel.active{display:block;animation:fadeIn 0.3s ease both;}
+.frow{margin-bottom:.9rem;}
+.frow2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:.9rem;}
+.flbl{display:block;font-size:11px;font-weight:600;color:var(--muted);letter-spacing:0.07em;text-transform:uppercase;margin-bottom:4px;}
+.req{color:var(--gold);}
+.finp{
+  width:100%;background:var(--bg);border:1.5px solid var(--border2);
+  border-radius:9px;padding:10px 13px;font-family:var(--font);font-size:13px;
+  color:var(--text);outline:none;transition:border-color 0.2s,box-shadow 0.2s;
+}
+.finp::placeholder{color:var(--faint);}
+.finp:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(26,107,60,0.07);}
+select.finp{cursor:pointer;}
+.pw-wrap{position:relative;}
+.pw-wrap .finp{padding-right:40px;}
+.pw-eye{position:absolute;right:11px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:var(--faint);display:flex;align-items:center;padding:2px;transition:color 0.2s;}
+.pw-eye:hover{color:var(--green);}
+
+/* ── Strength analyzer (embedded) ── */
+.strength-box{
+  background:var(--bg);border:1px solid var(--border);border-radius:11px;
+  padding:11px 13px;margin-top:7px;
+}
+.s-bars{display:flex;gap:5px;margin-bottom:7px;}
+.s-bar{flex:1;height:3px;border-radius:99px;background:var(--border2);overflow:hidden;}
+.s-fill{height:100%;width:0%;border-radius:99px;transition:width 0.4s cubic-bezier(0.34,1.56,0.64,1),background 0.3s;}
+.s-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;}
+.s-lbl{font-size:12px;font-weight:600;color:var(--muted);}
+.s-sc{font-family:var(--mono);font-size:10px;color:var(--faint);}
+.s-chk-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-bottom:7px;}
+.s-chk{font-size:10px;color:var(--faint);text-align:center;padding:3px 2px;border-radius:5px;background:var(--white);border:1px solid var(--border);line-height:1.35;}
+.s-chk.ok{color:var(--green);border-color:rgba(26,107,60,0.25);background:rgba(26,107,60,0.05);}
+.s-tip{font-size:11px;color:var(--muted);line-height:1.6;margin-bottom:7px;}
+.s-tip em{color:var(--gold);}
+.gen-trigger{
+  width:100%;padding:8px;border-radius:8px;
+  background:rgba(200,146,42,0.07);border:1.5px dashed rgba(200,146,42,0.4);
+  font-family:var(--font);font-size:11px;font-weight:600;color:var(--gold);
+  cursor:pointer;transition:all 0.2s;
+}
+.gen-trigger:hover{background:rgba(200,146,42,0.13);border-color:var(--gold);}
+
+/* confirm */
+.confirm-msg{font-size:11px;margin-top:3px;}
+.terms-row{display:flex;align-items:flex-start;gap:8px;margin-top:.75rem;}
+.terms-row input{margin-top:2px;accent-color:var(--green);width:13px;height:13px;flex-shrink:0;}
+.terms-row label{font-size:11px;color:var(--muted);line-height:1.5;cursor:pointer;}
+.terms-row a{color:var(--green);}
+.submit-btn{
+  width:100%;padding:12px;border-radius:11px;margin-top:1.1rem;
+  background:var(--green);border:none;font-family:var(--font);
+  font-size:14px;font-weight:700;color:#fff;cursor:pointer;
+  transition:background 0.2s,transform 0.1s,box-shadow 0.2s;
+  box-shadow:0 4px 14px rgba(26,107,60,0.3);
+}
+.submit-btn:hover{background:var(--green2);box-shadow:0 6px 20px rgba(26,107,60,0.35);}
+.submit-btn:active{transform:scale(0.99);}
+.form-footer{text-align:center;margin-top:.85rem;font-size:12px;color:var(--muted);}
+.form-footer a{color:var(--green);font-weight:600;cursor:pointer;text-decoration:none;}
+.form-footer a:hover{text-decoration:underline;}
+
+/* ── Smart Gen Modal ── */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(13,27,42,0.6);backdrop-filter:blur(5px);z-index:200;align-items:center;justify-content:center;padding:1rem;}
+.modal-overlay.open{display:flex;animation:fadeIn 0.2s ease both;}
+.modal{background:var(--white);border-radius:20px;padding:1.75rem;width:100%;max-width:520px;box-shadow:0 24px 80px rgba(13,27,42,0.3);animation:slideUp 0.3s ease both;max-height:90vh;overflow-y:auto;}
+.modal-hdr{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:5px;}
+.modal-ttl{font-family:var(--serif);font-size:19px;font-weight:700;color:var(--text);}
+.modal-cls{background:none;border:none;cursor:pointer;color:var(--muted);font-size:20px;padding:2px;line-height:1;}
+.modal-sub{font-size:13px;color:var(--muted);line-height:1.65;margin-bottom:12px;}
+.modal-tip{background:var(--green-pale);border:1px solid rgba(26,107,60,0.2);border-radius:8px;padding:9px 12px;font-size:11px;color:var(--green);margin-bottom:14px;line-height:1.65;}
+.mf-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px;}
+.mf{display:flex;flex-direction:column;gap:4px;}
+.mf.full{grid-column:1/-1;}
+.mf label{font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);}
+.mf input{background:var(--bg);border:1.5px solid var(--border2);border-radius:8px;padding:9px 11px;font-family:var(--font);font-size:13px;color:var(--text);outline:none;transition:border-color 0.2s;width:100%;}
+.mf input::placeholder{color:var(--faint);}
+.mf input:focus{border-color:var(--green);}
+.mf-hint{font-size:10px;color:var(--faint);}
+.modal-acts{display:flex;gap:8px;}
+.mbtn{flex:1;padding:10px;border-radius:10px;font-family:var(--font);font-size:13px;font-weight:600;cursor:pointer;border:1.5px solid transparent;transition:all 0.2s;}
+.mbtn-ghost{background:var(--bg);border-color:var(--border2);color:var(--muted);}
+.mbtn-ghost:hover{color:var(--text);}
+.mbtn-main{background:var(--green);color:#fff;}
+.mbtn-main:hover{background:var(--green2);}
+
+/* Gen result inside modal */
+.gen-res{background:var(--green-pale);border:1.5px solid rgba(26,107,60,0.2);border-radius:10px;padding:13px 15px;margin-bottom:14px;}
+.gr-lbl{font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--green);margin-bottom:7px;}
+.gr-pw{font-family:var(--mono);font-size:15px;color:var(--text);word-break:break-all;margin-bottom:10px;line-height:1.5;}
+.gr-tbl{width:100%;border-collapse:collapse;margin-bottom:8px;}
+.gr-tbl tr{border-bottom:1px solid rgba(26,107,60,0.1);}
+.gr-tbl tr:last-child{border-bottom:none;}
+.gr-tbl td{padding:5px 3px;font-size:12px;vertical-align:top;}
+.gr-part{font-family:var(--mono);font-weight:500;color:var(--green);padding-right:14px!important;white-space:nowrap;}
+.gr-desc{color:var(--muted);}
+.gr-acts{display:flex;gap:6px;}
+.gr-btn{flex:1;padding:8px;border-radius:8px;font-family:var(--font);font-size:11px;font-weight:600;cursor:pointer;border:1.5px solid var(--border2);background:var(--white);color:var(--muted);transition:all 0.2s;}
+.gr-btn.main{background:var(--green);color:#fff;border-color:var(--green);}
+.gr-btn.main:hover{background:var(--green2);}
+.gr-btn:hover:not(.main){color:var(--text);}
+.gr-btn.done{background:var(--green-pale)!important;color:var(--green)!important;border-color:rgba(26,107,60,0.3)!important;}
+
+/* ═══════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════ */
+.footer{background:var(--navy);color:rgba(255,255,255,0.7);padding:2.5rem 2rem 1.5rem;}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:2rem;max-width:1100px;margin:0 auto 2rem;}
+.footer-brand .name{font-family:var(--serif);font-size:18px;font-weight:700;color:#fff;margin-bottom:6px;}
+.footer-brand p{font-size:12px;line-height:1.7;color:rgba(255,255,255,0.55);}
+.footer-col h4{font-size:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.45);margin-bottom:12px;}
+.footer-col a{display:block;font-size:12px;color:rgba(255,255,255,0.6);text-decoration:none;margin-bottom:6px;transition:color 0.2s;}
+.footer-col a:hover{color:#fff;}
+.footer-bottom{text-align:center;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,0.08);font-size:11px;color:rgba(255,255,255,0.35);max-width:1100px;margin:0 auto;}
+
+/* Toast */
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--green);color:#fff;border-radius:12px;padding:12px 24px;font-size:13px;font-weight:600;box-shadow:0 8px 24px rgba(26,107,60,0.35);transition:transform 0.4s cubic-bezier(0.34,1.56,0.64,1);z-index:300;white-space:nowrap;}
+.toast.show{transform:translateX(-50%) translateY(0);}
+
+/* Utils */
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes slideUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.divider{height:1px;background:var(--border2);margin:2.5rem 0;}
+
+/* Responsive */
+@media(max-width:900px){
+  .portal-card{grid-template-columns:1fr;}
+  .portal-left{padding:2rem;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+  .two-col,.three-col{grid-template-columns:1fr;}
+  .admission-grid{grid-template-columns:1fr;}
+}
+@media(max-width:600px){
+  .topbar{display:none;}
+  .nav-links{display:none;}
+  .stats-strip{gap:0;padding:1rem;}
+  .stat-item{padding:0.5rem 1rem;}
+  .frow2{grid-template-columns:1fr;}
+  .mf-grid{grid-template-columns:1fr;}
+  .mf.full{grid-column:1;}
+  .s-chk-grid{grid-template-columns:repeat(2,1fr);}
+  .recog-grid{grid-template-columns:1fr;}
+  .pl-stats{grid-template-columns:1fr 1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- Top bar -->
+<div class="topbar">
+  <div>📍 Pollachi Main Road, Eachanari Post, Coimbatore – 641 021 &nbsp;|&nbsp; 📞 +91-422-2980011–14</div>
+  <div class="topbar-right">
+    <a href="mailto:info@kahedu.edu.in">✉ info@kahedu.edu.in</a>
+    <a href="#">NAAC A+ Accredited</a>
+  </div>
+</div>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="nav-logo" onclick="showPage('home')">
+    <div class="nav-logo-icon">🎓</div>
+    <div class="nav-logo-text">
+      <div class="name">KAHE</div>
+      <div class="sub">Karpagam Academy of Higher Education</div>
+    </div>
+  </div>
+  <div class="nav-links">
+    <button class="nav-link active" id="nl-home"       onclick="showPage('home')">Home</button>
+    <button class="nav-link"        id="nl-academics"  onclick="showPage('academics')">Academics</button>
+    <button class="nav-link"        id="nl-admissions" onclick="showPage('admissions')">Admissions</button>
+    <button class="nav-link"        id="nl-portal"     onclick="showPage('portal')">Portal</button>
+  </div>
+  <button class="nav-cta" onclick="showPage('portal')">Student Login</button>
+</nav>
+
+<!-- ══════════ HOME PAGE ══════════ -->
+<div class="page active" id="page-home">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-badge">NAAC A+ Grade · Deemed University</div>
+    <h1>Empowering Minds,<br><em>Shaping Futures</em></h1>
+    <p class="hero-sub">Karpagam Academy of Higher Education — a Deemed University under UGC Act 1956, committed to value-based, holistic education that enriches knowledge and transforms lives.</p>
+    <div class="hero-btns">
+      <button class="hero-btn primary" onclick="showPage('admissions')">Apply Now</button>
+      <button class="hero-btn ghost" onclick="showPage('academics')">Explore Academics</button>
+      <button class="hero-btn ghost" onclick="showPage('portal')">Student Portal</button>
+    </div>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats-strip">
+    <div class="stat-item"><div class="stat-num">8,000+</div><div class="stat-lbl">Students enrolled</div></div>
+    <div class="stat-item"><div class="stat-num">750+</div><div class="stat-lbl">Teaching & non-teaching staff</div></div>
+    <div class="stat-item"><div class="stat-num">234</div><div class="stat-lbl">Doctorates & Post-Docs</div></div>
+    <div class="stat-item"><div class="stat-num">1182+</div><div class="stat-lbl">Placement offers (2021–22)</div></div>
+    <div class="stat-item"><div class="stat-num">59</div><div class="stat-lbl">Patents filed</div></div>
+  </div>
+
+  <!-- About -->
+  <div class="section">
+    <div class="two-col">
+      <div>
+        <div class="section-tag">About KAHE</div>
+        <h2 class="section-title">A Legacy of Excellence in Higher Education</h2>
+        <p class="section-desc">
+          Founded by Dr. R. Vasanthakumar, President of Karpagam Charity Trust, KAHE stands as a beacon of academic excellence in Tamil Nadu. With contemporary infrastructure, modern teaching methodologies, career-oriented training, and exceptional placements, Karpagam has built an unrivalled hallmark.
+        </p>
+        <ul class="merits-list">
+          <li>234 Doctorates and Post-Doctoral Fellows on faculty</li>
+          <li>Visiting faculty from IIM, IISc, IIT, NIT and more</li>
+          <li>Professional placement department with holistic personality training</li>
+          <li>1182+ placement offers for the 2021–22 batch</li>
+          <li>Vibrant Research Centre — 59 patents filed, 16 granted, 2 commercialised</li>
+          <li>18 copyrights filed; 16 registered</li>
+          <li>State-of-the-art labs with 1 Gbps Wi-Fi campus connectivity</li>
+        </ul>
+      </div>
+      <div>
+        <div class="section-tag">Recognitions</div>
+        <h2 class="section-title" style="font-size:22px;">Accreditations & Approvals</h2>
+        <div class="recog-grid">
+          <div class="recog-item">Deemed University – UGC Act 1956</div>
+          <div class="recog-item">NAAC A+ Grade (2nd Cycle)</div>
+          <div class="recog-item">MHRD, Govt. of India Approved</div>
+          <div class="recog-item">UGC-AICTE, New Delhi</div>
+          <div class="recog-item">Council of Architecture</div>
+          <div class="recog-item">Pharmacy Council of India</div>
+          <div class="recog-item">MoMSME Business Incubator</div>
+          <div class="recog-item">ISO 9001 & 14001 Certified</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider" style="max-width:1100px;margin:0 auto 0;"></div>
+
+  <!-- Feature cards -->
+  <div class="section">
+    <div class="section-tag">Why KAHE</div>
+    <h2 class="section-title">A Complete Educational Ecosystem</h2>
+    <div class="three-col" style="margin-top:1.75rem;">
+      <div class="card">
+        <div class="card-icon">🔬</div>
+        <div class="card-title">Research & Innovation</div>
+        <div class="card-desc">59 patents filed, 16 granted. 2 patents being commercialised. DSIR recognised as Scientific & Industrial Research Organisation.</div>
+      </div>
+      <div class="card">
+        <div class="card-icon">🌐</div>
+        <div class="card-title">Global Exposure</div>
+        <div class="card-desc">Exchange, twinning programmes and dual degrees with global universities. Industrial MoUs for enhanced employability.</div>
+      </div>
+      <div class="card">
+        <div class="card-icon">💼</div>
+        <div class="card-title">Career Development</div>
+        <div class="card-desc">Dedicated placement department, soft skills training, and 1182+ offers in 2021–22. Industry-ready graduates.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Departments preview -->
+  <div class="section" style="padding-top:0;">
+    <div class="section-tag">Academics</div>
+    <h2 class="section-title">40+ Programmes Across Disciplines</h2>
+    <div class="dept-tabs" style="margin-top:1.25rem;">
+      <button class="dept-tab active" onclick="showDept(this,'arts')">Arts & Science</button>
+      <button class="dept-tab" onclick="showDept(this,'engg')">Engineering</button>
+      <button class="dept-tab" onclick="showDept(this,'arch')">Architecture</button>
+      <button class="dept-tab" onclick="showDept(this,'pharma')">Pharmacy</button>
+    </div>
+    <div class="dept-list active" id="dept-arts">
+      <span class="dept-tag">Mathematics</span><span class="dept-tag">Physics</span><span class="dept-tag">Chemistry</span><span class="dept-tag">Microbiology</span><span class="dept-tag">Biotechnology</span><span class="dept-tag">Biochemistry</span><span class="dept-tag">AI & Data Science</span><span class="dept-tag">Computer Science</span><span class="dept-tag">Information Technology</span><span class="dept-tag">Commerce</span><span class="dept-tag">Management</span><span class="dept-tag">Astrology</span>
+    </div>
+    <div class="dept-list" id="dept-engg">
+      <span class="dept-tag">CSE</span><span class="dept-tag">ECE</span><span class="dept-tag">EEE</span><span class="dept-tag">Mechanical</span><span class="dept-tag">Civil</span><span class="dept-tag">Chemical</span><span class="dept-tag">Biomedical</span><span class="dept-tag">Food Technology</span><span class="dept-tag">AI & Data Science</span><span class="dept-tag">Cyber Security</span><span class="dept-tag">Biotechnology</span>
+    </div>
+    <div class="dept-list" id="dept-arch">
+      <span class="dept-tag">Architecture</span><span class="dept-tag">Design</span><span class="dept-tag">Planning</span>
+    </div>
+    <div class="dept-list" id="dept-pharma">
+      <span class="dept-tag">B.Pharm</span><span class="dept-tag">M.Pharm</span><span class="dept-tag">Pharm.D</span>
+    </div>
+    <button class="hero-btn primary" style="margin-top:1.5rem;padding:11px 24px;font-size:13px;" onclick="showPage('academics')">View All Programmes →</button>
+  </div>
+</div><!-- /home -->
+
+<!-- ══════════ ACADEMICS PAGE ══════════ -->
+<div class="page" id="page-academics">
+  <div class="page-hero">
+    <div class="breadcrumb">Home › <span>Academics</span></div>
+    <h1>Academics at KAHE</h1>
+    <p>Value-based, holistic education empowering knowledge, skills, and character — shaping leaders for tomorrow.</p>
+  </div>
+
+  <div class="section">
+    <div class="accreditation-banner">
+      <div class="accred-icon">🏆</div>
+      <div class="accred-text">
+        <strong>NAAC A+ Grade (2nd Cycle)</strong> &nbsp;·&nbsp; Deemed University under UGC Act 1956 (2008) &nbsp;·&nbsp;
+        NIRF India Rankings 2025: University Band 101–150 &nbsp;·&nbsp; NIRF Innovation: Four-Star Rank &nbsp;·&nbsp; ISO 9001 & 14001 Certified
+      </div>
+    </div>
+
+    <div class="two-col" style="gap:2.5rem;">
+      <div>
+        <div class="section-tag">Recognition & Approvals</div>
+        <h2 class="section-title" style="font-size:22px;">Accreditations</h2>
+        <div class="recognition-list" style="margin-top:1rem;">
+          <div class="recog-row">Deemed University status under Section 3 of UGC Act, 1956 (2008)</div>
+          <div class="recog-row">Member of Association of Indian Universities</div>
+          <div class="recog-row">Accredited with A+ Grade by NAAC in the Second cycle</div>
+          <div class="recog-row">NIRF India Rankings 2025: University Rank-Band 101–150</div>
+          <div class="recog-row">NIRF Innovation Ranking: Four-Star Rank by MoE</div>
+          <div class="recog-row">ISO 9001-2015 & ISO 14001-2015 Certified</div>
+          <div class="recog-row">Arts, Science, Commerce programmes approved by UGC</div>
+          <div class="recog-row">Architecture approved by Council of Architecture</div>
+          <div class="recog-row">Pharmacy approved by Pharmacy Council of India</div>
+          <div class="recog-row">Engineering, BCA, BBA, MCA & MBA approved by AICTE</div>
+          <div class="recog-row">DSIR recognised Research Institution (SIRO)</div>
+          <div class="recog-row">MHRD approved Institution Innovation Council (IIC)</div>
+          <div class="recog-row">DST-FIST status to Biotechnology & Electrical Sciences</div>
+          <div class="recog-row">NSS approved by Ministry of Youth Affairs, Govt. of India</div>
+          <div class="recog-row">NCC approved by Ministry of Defence, Govt. of India</div>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-tag">Departments</div>
+        <h2 class="section-title" style="font-size:22px;">Faculties & Departments</h2>
+
+        <div class="dept-section" style="margin-top:1rem;">
+          <div class="dept-section-title">Arts, Science, Commerce & Management</div>
+          <div class="dept-grid">
+            <span class="dept-pill">Mathematics</span><span class="dept-pill">Physics</span><span class="dept-pill">Chemistry</span><span class="dept-pill">Languages</span><span class="dept-pill">Microbiology</span><span class="dept-pill">Biotechnology</span><span class="dept-pill">Biochemistry</span><span class="dept-pill">AI & Data Science</span><span class="dept-pill">Computer Application</span><span class="dept-pill">Computer Science</span><span class="dept-pill">Computer Technology</span><span class="dept-pill">Information Technology</span><span class="dept-pill">Commerce</span><span class="dept-pill">Commerce with IT</span><span class="dept-pill">Management</span><span class="dept-pill">Astrology</span>
+          </div>
+        </div>
+        <div class="dept-section">
+          <div class="dept-section-title">Engineering</div>
+          <div class="dept-grid">
+            <span class="dept-pill">Biotechnology (Engg)</span><span class="dept-pill">Biomedical Engineering</span><span class="dept-pill">Chemical Engineering</span><span class="dept-pill">Civil Engineering</span><span class="dept-pill">Food Technology</span><span class="dept-pill">AI & Data Science</span><span class="dept-pill">CSE</span><span class="dept-pill">Cyber Security</span><span class="dept-pill">ECE</span><span class="dept-pill">EEE</span><span class="dept-pill">Mechanical Engineering</span>
+          </div>
+        </div>
+        <div class="dept-section">
+          <div class="dept-section-title">Architecture, Design & Planning</div>
+          <div class="dept-grid"><span class="dept-pill">Architecture</span><span class="dept-pill">Design</span><span class="dept-pill">Planning</span></div>
+        </div>
+        <div class="dept-section">
+          <div class="dept-section-title">Pharmacy</div>
+          <div class="dept-grid"><span class="dept-pill">B.Pharm</span><span class="dept-pill">M.Pharm</span><span class="dept-pill">Pharm.D</span></div>
+        </div>
+        <div class="dept-section">
+          <div class="dept-section-title">Performing Arts & Others</div>
+          <div class="dept-grid"><span class="dept-pill">Performing Arts</span><span class="dept-pill">Library & LMS</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div><!-- /academics -->
+
+<!-- ══════════ ADMISSIONS PAGE ══════════ -->
+<div class="page" id="page-admissions">
+  <div class="page-hero">
+    <div class="breadcrumb">Home › <span>Admissions</span></div>
+    <h1>Admissions at KAHE</h1>
+    <p>Begin your journey to a world-class education. Apply for UG, PG, or Research programmes today.</p>
+  </div>
+
+  <div class="section">
+    <div class="admission-grid">
+      <!-- Left -->
+      <div>
+        <div class="section-tag">How to Apply</div>
+        <h2 class="section-title" style="font-size:24px;">Admissions Procedure</h2>
+        <p class="section-desc" style="margin-bottom:2rem;">Follow these simple steps to secure your place at Karpagam Academy of Higher Education.</p>
+        <div class="steps">
+          <div class="step"><div class="step-num">1</div><div class="step-content"><div class="step-title">Create Portal Account</div><div class="step-desc">Register on the KAHE student portal with your personal details and college email.</div></div></div>
+          <div class="step"><div class="step-num">2</div><div class="step-content"><div class="step-title">Fill Application Form</div><div class="step-desc">Complete the online application form with academic details and upload documents.</div></div></div>
+          <div class="step"><div class="step-num">3</div><div class="step-content"><div class="step-title">Entrance Test / Interview</div><div class="step-desc">Appear for the entrance test or counselling session as applicable to your programme.</div></div></div>
+          <div class="step"><div class="step-num">4</div><div class="step-content"><div class="step-title">Receive Offer Letter</div><div class="step-desc">Receive your admission offer letter via registered email after merit evaluation.</div></div></div>
+          <div class="step"><div class="step-num">5</div><div class="step-content"><div class="step-title">Fee Payment & Joining</div><div class="step-desc">Pay the admission fee online and complete joining formalities on campus.</div></div></div>
+        </div>
+
+        <div style="margin-top:2rem;">
+          <div class="section-tag">Programmes Offered</div>
+          <div class="prog-category" style="margin-top:1rem;">
+            <div class="prog-cat-title">Under Graduate</div>
+            <div class="prog-list">
+              <div class="prog-item">B.E. Computer Science Engineering <span class="badge">4 Years</span></div>
+              <div class="prog-item">B.E. Electronics & Communication <span class="badge">4 Years</span></div>
+              <div class="prog-item">B.E. Mechanical Engineering <span class="badge">4 Years</span></div>
+              <div class="prog-item">B.Sc. Computer Science <span class="badge">3 Years</span></div>
+              <div class="prog-item">BCA <span class="badge">3 Years</span></div>
+              <div class="prog-item">B.Pharm <span class="badge">4 Years</span></div>
+            </div>
+          </div>
+          <div class="prog-category">
+            <div class="prog-cat-title">Post Graduate</div>
+            <div class="prog-list">
+              <div class="prog-item">M.E. Computer Science Engineering <span class="badge">2 Years</span></div>
+              <div class="prog-item">MBA <span class="badge">2 Years</span></div>
+              <div class="prog-item">MCA <span class="badge">2 Years</span></div>
+              <div class="prog-item">M.Pharm <span class="badge">2 Years</span></div>
+            </div>
+          </div>
+          <div class="prog-category">
+            <div class="prog-cat-title">Research Programmes</div>
+            <div class="prog-list">
+              <div class="prog-item">Ph.D – All Departments <span class="badge">3–5 Years</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right -->
+      <div>
+        <div class="info-card">
+          <div class="info-card-title">📞 Admissions Contact</div>
+          <div class="contact-item"><span class="contact-icon">📍</span><span>Admissions Officer, KAHE, Eachanari Post, Pollachi Main Road, Coimbatore – 641 021, Tamil Nadu.</span></div>
+          <div class="contact-item"><span class="contact-icon">📞</span><span>+91 422 2980011–14</span></div>
+          <div class="contact-item"><span class="contact-icon">📱</span><span>9384049309 · 9384049307 · 9384049305</span></div>
+          <div class="contact-item"><span class="contact-icon">✉</span><span>admissions@kahedu.edu.in</span></div>
+        </div>
+        <div class="info-card">
+          <div class="info-card-title">🔗 Quick Links</div>
+          <div class="contact-item"><span class="contact-icon">📥</span><span>Study in India</span></div>
+          <div class="contact-item"><span class="contact-icon">📋</span><span>How to Apply</span></div>
+          <div class="contact-item"><span class="contact-icon">📄</span><span>Downloads</span></div>
+          <div class="contact-item"><span class="contact-icon">❓</span><span>Admissions Enquiry</span></div>
+        </div>
+        <div class="info-card">
+          <div class="info-card-title">✨ Why Choose KAHE?</div>
+          <div class="recog-row" style="border-bottom:1px solid var(--border);padding:8px 0;">NAAC A+ Accredited Institution</div>
+          <div class="recog-row" style="border-bottom:1px solid var(--border);padding:8px 0;">1182+ placement offers in 2021–22</div>
+          <div class="recog-row" style="border-bottom:1px solid var(--border);padding:8px 0;">IIM, IIT & IISc visiting faculty</div>
+          <div class="recog-row" style="padding:8px 0;">1 Gbps Wi-Fi enabled smart campus</div>
+        </div>
+        <button class="submit-btn" style="margin-top:0;" onclick="showPage('portal');switchTab('signup')">Create Your Account Now →</button>
+      </div>
+    </div>
+  </div>
+</div><!-- /admissions -->
+
+<!-- ══════════ PORTAL PAGE ══════════ -->
+<div class="page" id="page-portal">
+  <div class="portal-wrap">
+    <div class="portal-card">
+
+      <!-- Left -->
+      <div class="portal-left">
+        <div>
+          <div class="pl-badge">KAHE Student & Staff Portal</div>
+          <h2 class="pl-title">Your Academic Gateway</h2>
+          <p class="pl-desc">Access results, attendance, timetables, fee payments, course materials, and everything your journey at KAHE demands.</p>
+          <div class="pl-stats">
+            <div class="pl-stat"><div class="pl-stat-num">8,000+</div><div class="pl-stat-label">Students</div></div>
+            <div class="pl-stat"><div class="pl-stat-num">750+</div><div class="pl-stat-label">Faculty</div></div>
+            <div class="pl-stat"><div class="pl-stat-num">40+</div><div class="pl-stat-label">Programmes</div></div>
+            <div class="pl-stat"><div class="pl-stat-num">NAAC A+</div><div class="pl-stat-label">Accredited</div></div>
+          </div>
+        </div>
+        <div class="pl-merits">
+          <div class="pl-merit">234 Doctorates & Post-Doctoral Fellows</div>
+          <div class="pl-merit">State-of-the-art labs & 1 Gbps Wi-Fi campus</div>
+          <div class="pl-merit">1182+ placement offers in 2021–22</div>
+          <div class="pl-merit">59 patents filed, 16 granted</div>
+          <p class="pl-quote" style="margin-top:12px;">Fostering Knowledge… Enduring Values…</p>
+        </div>
+      </div>
+
+      <!-- Right -->
+      <div class="portal-right">
+        <div class="tab-row">
+          <button class="ptab active" id="ptab-login"  onclick="switchTab('login')">Login in</button>
+          <button class="ptab"        id="ptab-signup" onclick="switchTab('signup')">Create Account</button>
+        </div>
+
+        <!-- LOGIN -->
+        <div class="form-panel active" id="fp-login">
+          <div class="role-row">
+            <button class="role-btn active" onclick="selRole(this)"><span class="ri">🎒</span>Student</button>
+            <button class="role-btn" onclick="selRole(this)"><span class="ri">👨‍🏫</span>Staff</button>
+            <button class="role-btn" onclick="selRole(this)"><span class="ri">🛡️</span>Admin</button>
+          </div>
+          <div class="frow">
+            <label class="flbl">Email / Register No <span class="req">*</span></label>
+            <input class="finp" type="text" placeholder="Enter your Email"/>
+          </div>
+          <div class="frow">
+            <label class="flbl">Password <span class="req">*</span></label>
+            <div class="pw-wrap">
+              <input class="finp" type="password" id="lp" placeholder="Enter your password"/>
+              <button class="pw-eye" onclick="toggleEye('lp',this)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+            </div>
+          </div>
+          <button class="submit-btn" onclick="toast('Signing in… Welcome back to KAHE! 🎓')">Sign In to Portal</button>
+          <div class="form-footer">
+            <a onclick="switchTab('signup')">Don't have an account? Sign up</a> &nbsp;·&nbsp;
+            <a onclick="toast('Password reset link sent to your registered email!')">Forgot password?</a>
+          </div>
+        </div>
+
+        <!-- SIGNUP -->
+        <div class="form-panel" id="fp-signup">
+          <div class="role-row">
+            <button class="role-btn active" onclick="selRole(this)"><span class="ri">🎒</span>Student</button>
+            <button class="role-btn" onclick="selRole(this)"><span class="ri">👨‍🏫</span>Staff</button>
+          </div>
+          <div class="frow2">
+            <div><label class="flbl">First name <span class="req">*</span></label><input class="finp" id="su-fn" type="text" placeholder="First name"/></div>
+            <div><label class="flbl">Last name <span class="req">*</span></label><input class="finp" type="text" placeholder="Last name"/></div>
+          </div>
+          <div class="frow">
+            <label class="flbl">Register / Staff No <span class="req">*</span></label>
+            <input class="finp" id="su-rn" type="text" placeholder="e.g. 23BECSE104"/>
+          </div>
+          <div class="frow">
+            <label class="flbl">College Email <span class="req">*</span></label>
+            <input class="finp" type="email" placeholder="yourno@kahedu.edu.in"/>
+          </div>
+          <div class="frow">
+            <label class="flbl">Department <span class="req">*</span></label>
+            <select class="finp">
+              <option value="">Select department…</option>
+              <option>B.E. Computer Science Engineering</option>
+              <option>B.E. Electronics & Communication</option>
+              <option>B.E. Mechanical Engineering</option>
+              <option>B.E. Civil Engineering</option>
+              <option>B.Sc. Computer Science</option>
+              <option>BCA</option><option>MBA</option>
+              <option>M.E. Computer Science</option>
+              <option>B.Pharm</option><option>M.Pharm</option>
+              <option>Staff – Administration</option>
+              <option>Staff – Library</option>
+            </select>
+          </div>
+
+          <!-- Password + Strength Analyzer -->
+          <div class="frow">
+            <label class="flbl">Create Password <span class="req">*</span></label>
+            <div class="pw-wrap">
+              <input class="finp" type="password" id="su-pw" placeholder="Create a strong password" oninput="analyzePw(this.value)"/>
+              <button class="pw-eye" onclick="toggleEye('su-pw',this)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+            </div>
+            <!-- Strength box -->
+            <div class="strength-box" id="sb" style="display:none;">
+              <div class="s-bars">
+                <div class="s-bar"><div class="s-fill" id="sf1"></div></div>
+                <div class="s-bar"><div class="s-fill" id="sf2"></div></div>
+                <div class="s-bar"><div class="s-fill" id="sf3"></div></div>
+                <div class="s-bar"><div class="s-fill" id="sf4"></div></div>
+              </div>
+              <div class="s-row">
+                <span class="s-lbl" id="slbl">—</span>
+                <span class="s-sc" id="ssc"></span>
+              </div>
+              <div class="s-chk-grid" id="schk"></div>
+              <div class="s-tip" id="stip"></div>
+              <button class="gen-trigger" id="gtrig" style="display:none;" onclick="openModal()">
+                ✨ Need help? Generate a strong password using your personal details
+              </button>
+            </div>
+          </div>
+
+          <div class="frow">
+            <label class="flbl">Confirm Password <span class="req">*</span></label>
+            <div class="pw-wrap">
+              <input class="finp" type="password" id="su-pw2" placeholder="Re-enter password" oninput="checkConfirm()"/>
+              <button class="pw-eye" onclick="toggleEye('su-pw2',this)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+            </div>
+            <div class="confirm-msg" id="cmsg"></div>
+          </div>
+
+          <div class="terms-row">
+            <input type="checkbox" id="terms"/>
+            <label for="terms">I agree to the <a href="#">Terms of Use</a> and <a href="#">Privacy Policy</a> of KAHE Portal.</label>
+          </div>
+          <button class="submit-btn" onclick="handleSignup()">Create My Account</button>
+          <div class="form-footer">Already have an account? <a onclick="switchTab('login')">Sign in</a></div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div><!-- /portal -->
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="name">Karpagam Academy of Higher Education</div>
+      <p style="margin-top:8px;">(Deemed to be University)<br>Established Under Section 3 of UGC Act, 1956<br>Pollachi Main Road, Eachanari Post,<br>Coimbatore – 641 021, Tamil Nadu, India.</p>
+      <p style="margin-top:10px;">📞 +91-422-2980011–14<br>✉ info@kahedu.edu.in</p>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <a href="#">Admissions</a><a href="#">Blog</a><a href="#">Campus Life</a>
+      <a href="#">Code of Conduct</a><a href="#">Centre of Excellence</a>
+      <a href="#">Departments</a><a href="#">Downloads</a><a href="#">IQAC Cell</a>
+    </div>
+    <div class="footer-col">
+      <h4>Information For</h4>
+      <a href="#">Parents</a><a href="#">Students</a><a href="#">Scholarship</a>
+      <a href="#">Bus Schedule</a><a href="#">Career</a>
+      <a href="#">Technology Business Incubator</a>
+      <a href="#">Current Vacancies</a><a href="#">Recruitment</a>
+    </div>
+    <div class="footer-col">
+      <h4>Resources</h4>
+      <a href="#">Library</a><a href="#">LMS</a><a href="#">Journals</a>
+      <a href="#">Publications</a><a href="#">Research Database</a>
+      <a href="#">IQAC</a><a href="#">Skill Development Centre</a>
+      <a href="#">KAHE AICTE Idea Lab</a>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2019–2026 Karpagam Academy of Higher Education. All Rights Reserved. &nbsp;|&nbsp; NAAC A+ Accredited &nbsp;|&nbsp; Deemed University under UGC Act 1956</div>
+</footer>
+
+<!-- Smart Password Generator Modal -->
+<div class="modal-overlay" id="gen-modal">
+  <div class="modal">
+    <div class="modal-hdr">
+      <div class="modal-ttl">✨ Build Your Personal Password</div>
+      <button class="modal-cls" onclick="closeModal()">×</button>
+    </div>
+    <p class="modal-sub">Tell us a few details about yourself — we'll craft a strong, memorable password that's uniquely yours. Easier to remember than a random string!</p>
+    <div class="modal-tip">🔒 100% private — all processing is done in your browser. Nothing is sent anywhere.</div>
+
+    <div class="mf-grid">
+      <div class="mf"><label>First name <span style="color:var(--gold)">*</span></label><input id="mf-nm" placeholder="e.g. Priya" maxlength="20"/></div>
+      <div class="mf"><label>Birth year <span style="color:var(--gold)">*</span></label><input id="mf-yr" type="number" placeholder="e.g. 2004" min="1970" max="2010"/></div>
+      <div class="mf"><label>Favourite city</label><input id="mf-cy" placeholder="e.g. Coimbatore" maxlength="20"/></div>
+      <div class="mf"><label>Favourite colour</label><input id="mf-co" placeholder="e.g. Blue" maxlength="15"/></div>
+      <div class="mf"><label>Lucky number</label><input id="mf-nu" type="number" placeholder="e.g. 7" maxlength="4"/></div>
+      <div class="mf"><label>Pet / hero name</label><input id="mf-pe" placeholder="e.g. Bruno" maxlength="15"/></div>
+      <div class="mf"><label>Childhood street</label><input id="mf-st" placeholder="e.g. Oak" maxlength="15"/></div>
+      <div class="mf"><label>Favourite food</label><input id="mf-fo" placeholder="e.g. Biryani" maxlength="15"/></div>
+      <div class="mf full"><label>A word you love (sport / hobby / subject)</label><input id="mf-wo" placeholder="e.g. Cricket, Guitar, Coding…" maxlength="20"/><span class="mf-hint">* Required fields. More filled = more unique.</span></div>
+    </div>
+
+    <div id="modal-res" style="display:none;"></div>
+    <div class="modal-acts" id="modal-acts">
+      <button class="mbtn mbtn-ghost" onclick="closeModal()">Cancel</button>
+      <button class="mbtn mbtn-main" onclick="buildPw()">✨ Generate password</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+/* ── Constants ── */
+const COMMON=['password','123456','qwerty','abc123','letmein','iloveyou','admin','welcome','monkey','dragon','master','sunshine'];
+const SYMS=['@','#','$','!','&','*','%','^'];
+const cap=s=>s?s[0].toUpperCase()+s.slice(1).toLowerCase():'';
+const rSym=()=>SYMS[Math.floor(Math.random()*SYMS.length)];
+const EO=`<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>`;
+const EC=`<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/>`;
+
+/* ── Page routing ── */
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  document.querySelectorAll('.nav-link').forEach(l=>l.classList.remove('active'));
+  const nl=document.getElementById('nl-'+id);
+  if(nl)nl.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ── Department tabs (home) ── */
+function showDept(btn,id){
+  document.querySelectorAll('.dept-tab').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.dept-list').forEach(l=>l.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('dept-'+id).classList.add('active');
+}
+
+/* ── Toggle password eye ── */
+function toggleEye(id,btn){
+  const el=document.getElementById(id);
+  const h=el.type==='password';
+  el.type=h?'text':'password';
+  btn.querySelector('svg').innerHTML=h?EC:EO;
+}
+
+/* ── Tab switcher (portal) ── */
+function switchTab(t){
+  document.getElementById('ptab-login').classList.toggle('active',t==='login');
+  document.getElementById('ptab-signup').classList.toggle('active',t==='signup');
+  document.getElementById('fp-login').classList.toggle('active',t==='login');
+  document.getElementById('fp-signup').classList.toggle('active',t==='signup');
+}
+
+/* ── Role selector ── */
+function selRole(btn){
+  btn.closest('.role-row').querySelectorAll('.role-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+/* ── Password analyzer ── */
+function analyzePw(p){
+  const sb=document.getElementById('sb');
+  const gt=document.getElementById('gtrig');
+  if(!p){sb.style.display='none';return;}
+  sb.style.display='block';
+
+  const c={
+    len8:p.length>=8, len12:p.length>=12,
+    upper:/[A-Z]/.test(p), lower:/[a-z]/.test(p),
+    digit:/[0-9]/.test(p), special:/[^a-zA-Z0-9]/.test(p),
+    noCommon:!COMMON.some(w=>p.toLowerCase().includes(w)),
+    noRepeat:!/(.)\1{2,}/.test(p)
+  };
+  let score=0;
+  if(c.len8)score++;if(c.len12)score++;if(c.upper)score++;if(c.lower)score++;
+  if(c.digit)score++;if(c.special)score+=2;if(c.noCommon)score++;if(c.noRepeat)score++;
+  if(!c.noCommon)score=Math.min(score,2);
+
+  let lv,fill,col;
+  if(score<=2){lv='Weak';fill=1;col='#e05252';}
+  else if(score<=4){lv='Medium';fill=2;col='#c8922a';}
+  else if(score<=6){lv='Strong';fill=3;col='#1a6b3c';}
+  else{lv='Very Strong';fill=4;col='#0d4226';}
+
+  [1,2,3,4].forEach(i=>{
+    const f=document.getElementById('sf'+i);
+    f.style.width=i<=fill?'100%':'0%';f.style.background=col;
+  });
+  const sl=document.getElementById('slbl');
+  sl.textContent=lv;sl.style.color=col;
+  document.getElementById('ssc').textContent=`Score ${score}/9`;
+
+  const chks=[
+    {k:'len8',l:'8+ chars'},{k:'len12',l:'12+ chars'},
+    {k:'upper',l:'A-Z'},{k:'lower',l:'a-z'},
+    {k:'digit',l:'0-9'},{k:'special',l:'Symbol'},
+    {k:'noCommon',l:'Not common'},{k:'noRepeat',l:'No repeats'}
+  ];
+  document.getElementById('schk').innerHTML=chks.map(x=>`<div class="s-chk${c[x.k]?' ok':''}">${c[x.k]?'✓':''} ${x.l}</div>`).join('');
+
+  const tips=[];
+  if(!c.len8)tips.push('8+ characters');
+  else if(!c.len12)tips.push('12+ recommended');
+  if(!c.upper)tips.push('uppercase letter');
+  if(!c.digit)tips.push('a number');
+  if(!c.special)tips.push('a symbol like @#$');
+  if(!c.noCommon)tips.push('avoid common words');
+
+  const isWeak=lv==='Weak'||lv==='Medium';
+  document.getElementById('stip').innerHTML=isWeak&&tips.length?`<em>Add:</em> ${tips.join(' · ')}`:'';
+  gt.style.display=isWeak?'block':'none';
+}
+
+/* ── Confirm match ── */
+function checkConfirm(){
+  const a=document.getElementById('su-pw').value;
+  const b=document.getElementById('su-pw2').value;
+  const el=document.getElementById('cmsg');
+  if(!b){el.textContent='';return;}
+  if(a===b){el.style.color='var(--green)';el.textContent='✓ Passwords match';}
+  else{el.style.color='#e05252';el.textContent='✗ Passwords do not match';}
+}
+
+/* ── Modal ── */
+function openModal(){
+  document.getElementById('gen-modal').classList.add('open');
+  document.getElementById('modal-res').style.display='none';
+  document.getElementById('modal-acts').innerHTML=
+    `<button class="mbtn mbtn-ghost" onclick="closeModal()">Cancel</button>
+     <button class="mbtn mbtn-main" onclick="buildPw()">✨ Generate password</button>`;
+  const fn=document.getElementById('su-fn').value.trim();
+  if(fn)document.getElementById('mf-nm').value=fn;
+}
+function closeModal(){document.getElementById('gen-modal').classList.remove('open');}
+document.getElementById('gen-modal').addEventListener('click',function(e){if(e.target===this)closeModal();});
+
+/* ── Build personalised password ── */
+function buildPw(){
+  const nm=document.getElementById('mf-nm').value.trim();
+  const yr=document.getElementById('mf-yr').value.trim();
+  const cy=document.getElementById('mf-cy').value.trim();
+  const co=document.getElementById('mf-co').value.trim();
+  const nu=document.getElementById('mf-nu').value.trim();
+  const pe=document.getElementById('mf-pe').value.trim();
+  const st=document.getElementById('mf-st').value.trim();
+  const fo=document.getElementById('mf-fo').value.trim();
+  const wo=document.getElementById('mf-wo').value.trim();
+
+  if(!nm||!yr){alert('Please enter at least your First Name and Birth Year.');return;}
+
+  const pool=[];
+  if(nm) pool.push({v:cap(nm),           l:'Your first name',       s:`your name`});
+  if(yr) pool.push({v:yr.slice(-2),       l:'Last 2 digits of birth year', s:`birth year (${yr.slice(-2)})`});
+  if(cy) pool.push({v:cap(cy).slice(0,5), l:'Your favourite city',  s:`city (${cap(cy)})`});
+  if(co) pool.push({v:cap(co).slice(0,4), l:'Your favourite colour',s:`colour (${cap(co)})`});
+  if(nu) pool.push({v:nu,                 l:'Your lucky number',    s:`number (${nu})`});
+  if(pe) pool.push({v:cap(pe).slice(0,5), l:'Your pet / hero',      s:`pet (${cap(pe)})`});
+  if(st) pool.push({v:cap(st).slice(0,4), l:'Your childhood street',s:`street (${cap(st)})`});
+  if(fo) pool.push({v:cap(fo).slice(0,4), l:'Your favourite food',  s:`food (${cap(fo)})`});
+  if(wo) pool.push({v:cap(wo).slice(0,5), l:'Your special word',    s:`word (${cap(wo)})`});
+
+  const picked=[...pool].sort(()=>Math.random()-0.5).slice(0,Math.min(4,pool.length));
+  const parts=[];
+  picked.forEach((p,i)=>{
+    parts.push({v:p.v,l:p.l,type:'tok'});
+    if(i<picked.length-1)parts.push({v:rSym(),l:'Symbol separator',type:'sym'});
+  });
+  let pw=parts.map(p=>p.v).join('');
+  if(!/\d/.test(pw)){const d=String(Math.floor(Math.random()*90+10));parts.push({v:d,l:'Number pad',type:'pad'});pw+=d;}
+  if(!/[^a-zA-Z0-9]/.test(pw)){const s=rSym();parts.push({v:s,l:'Security symbol',type:'sym'});pw+=s;}
+
+  const story=parts.filter(p=>p.type==='tok').map(p=>p.l.toLowerCase());
+  const storyStr=story.length>1?story.slice(0,-1).join(', ')+' & '+story[story.length-1]:story[0]||'';
+
+  const rows=parts.map(p=>`<tr><td class="gr-part">${p.v}</td><td class="gr-desc">${p.l}</td></tr>`).join('');
+  document.getElementById('modal-res').style.display='block';
+  document.getElementById('modal-res').innerHTML=`
+    <div class="gen-res">
+      <div class="gr-lbl">Your personalised password</div>
+      <div class="gr-pw" id="bpw">${pw}</div>
+      <table class="gr-tbl">${rows}</table>
+      <p style="font-size:11px;color:var(--muted);line-height:1.65;margin-bottom:10px;">
+        Remember it as: <em>${storyStr}</em> — separated by symbols.
+      </p>
+      <div class="gr-acts">
+        <button class="gr-btn" onclick="buildPw()">Try another</button>
+        <button class="gr-btn main" onclick="usePw('${pw.replace(/'/g,"\\'")}')">Use this password ✓</button>
+        <button class="gr-btn" id="cpbtn" onclick="cpPw('${pw.replace(/'/g,"\\'")}')">Copy</button>
+      </div>
+    </div>`;
+  document.getElementById('modal-acts').innerHTML=`<button class="mbtn mbtn-ghost" onclick="closeModal()">Close</button>`;
+}
+
+function usePw(pw){
+  const el=document.getElementById('su-pw');
+  el.value=pw;el.type='text';
+  analyzePw(pw);closeModal();
+  toast('Password applied! Now confirm it below ✓');
+}
+function cpPw(pw){
+  navigator.clipboard.writeText(pw).then(()=>{
+    const b=document.getElementById('cpbtn');
+    b.textContent='Copied!';b.classList.add('done');
+    setTimeout(()=>{b.textContent='Copy';b.classList.remove('done');},1800);
+  });
+}
+
+/* ── Submit ── */
+function handleSignup(){
+  const pw=document.getElementById('su-pw').value;
+  const pw2=document.getElementById('su-pw2').value;
+  if(!pw){alert('Please create a password.');return;}
+  if(pw!==pw2){alert('Passwords do not match.');return;}
+  if(!document.getElementById('terms').checked){alert('Please agree to the Terms of Use.');return;}
+  toast('Account created! Welcome to KAHE Portal 🎉');
+}
+
+/* ── Toast ── */
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3200);
+}
+</script>
+</body>
+</html>
